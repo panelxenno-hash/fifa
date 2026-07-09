@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIFA World Cup 2026 - Live Hub</title>
+  <meta name="description" content="Watch FIFA World Cup 2026 live streams, select servers, check top channels, and track platform statistics in real-time.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- HLS.js for Live Streaming M3U8 files -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+  <!-- Split Scoreboard Header -->
+  <header class="dashboard-header">
+    <div class="header-team header-team-left">
+      <img src="https://flagsapi.com/AR/shiny/64.png" alt="Argentina" class="header-flag" id="header-flag-home">
+      <span class="header-team-name" id="header-name-home">ARGENTINA</span>
+    </div>
+    
+    <div class="header-center">
+      <div class="live-pulse-badge">
+        <span class="pulse-dot"></span> LIVE NOW
+      </div>
+      <h1 class="tournament-title" id="header-stage">FIFA WORLD CUP 2026 • ROUND OF 16</h1>
+      <div class="clock-display" id="bd-clock">10:42:37 PM (BD Time)</div>
+    </div>
+
+    <div class="header-team header-team-right">
+      <span class="header-team-name" id="header-name-away">EGYPT</span>
+      <img src="https://flagsapi.com/EG/shiny/64.png" alt="Egypt" class="header-flag" id="header-flag-away">
+    </div>
+  </header>
+
+  <!-- Main Grid Layout -->
+  <main class="dashboard-container">
+    
+    <!-- COLUMN 1: SERVERS (Left) -->
+    <section class="column-left card-panel">
+      <div class="panel-header">
+        <div class="title-with-badge">
+          <span class="lightning-icon">⚡</span>
+          <h2>SERVERS</h2>
+        </div>
+        <span class="servers-count">8 CHANNELS</span>
+      </div>
+      
+      <div class="search-box-container">
+        <input type="text" id="server-search" placeholder="Search servers...">
+      </div>
+
+      <div class="pill-filters">
+        <button class="pill-btn active" data-filter="all">All Servers</button>
+        <button class="pill-btn" data-filter="live">Live</button>
+        <button class="pill-btn" data-filter="fav">★ Favorit</button>
+      </div>
+
+      <div class="channels-list" id="channels-list">
+        <!-- Generated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- COLUMN 2: PLAYER & SCHEDULE (Center) -->
+    <section class="column-center">
+      
+      <!-- Video Player Wrapper -->
+      <div class="video-card">
+        <!-- Connecting to Stream state overlay -->
+        <div class="connecting-overlay" id="connecting-overlay">
+          <div class="loader-circle"></div>
+          <p class="connecting-text">CONNECTING TO STREAM...</p>
+          <p class="connecting-subtext" id="connecting-subtext">Selected server: FIFA 2026 [KR]</p>
+        </div>
+
+        <!-- Video Player Elements -->
+        <video id="hls-player" class="video-player-element" controls autoplay muted playsinline></video>
+        <iframe id="youtube-player" class="video-player-element hidden" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        
+        <!-- Socolive Cropped Player (hides yyzb80 headers/chat, shows only video) -->
+        <div id="socolive-wrapper" class="socolive-iframe-wrapper hidden">
+          <iframe id="socolive-player" class="socolive-iframe" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen scrolling="no"></iframe>
+        </div>
+      </div>
+
+      <!-- Player Controls Bar -->
+      <div class="player-controls-bar">
+        <div class="dropdown-container">
+          <select class="control-dropdown" id="channel-dropdown">
+            <option value="1">FIFA 2026 v1</option>
+            <option value="2">FIFA 2026 v2</option>
+            <option value="3">FIFA 2026 v3</option>
+            <option value="4">FIFA 2026 v4</option>
+            <option value="5">FIFA 2026 [CN]</option>
+            <option value="6">FIFA 2026 [VN]</option>
+            <option value="7" selected>FIFA 2026 [KR]</option>
+            <option value="8">Somoy TV</option>
+          </select>
+        </div>
+        
+        <div class="controls-icons">
+          <!-- Play/Pause Button -->
+          <button class="control-icon-btn active" id="play-pause-btn">
+            <svg viewBox="0 0 24 24" class="svg-icon"><path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm-2,14.5v-9l6,4.5Z"/></svg>
+          </button>
+          <!-- Mute/Volume Button -->
+          <button class="control-icon-btn" id="volume-btn">
+            <svg viewBox="0 0 24 24" class="svg-icon"><path d="M3,9v6h4l5,5V4L7,9H3Zm13.5,3A4.5,4.5,0,0,0,14,7.97v8.05A4.5,4.5,0,0,0,16.5,12ZM14,3.23v2.06a8.5,8.5,0,0,1,0,13.42v2.06a10.5,10.5,0,0,0,0-17.54Z"/></svg>
+          </button>
+          <!-- Fullscreen Button -->
+          <button class="control-icon-btn" id="fullscreen-btn">
+            <svg viewBox="0 0 24 24" class="svg-icon"><path d="M7,14H5v5h5v-2H7V14Zm-2-4H7V7h3V5H5v5Zm12,7h-3v2h5v-5h-2v3ZM14,5v2h3v3h2V5H14Z"/></svg>
+          </button>
+          <!-- Share Button -->
+          <button class="control-icon-btn" id="share-btn">
+            <svg viewBox="0 0 24 24" class="svg-icon"><path d="M18,16.08A2.91,2.91,0,0,0,15.93,17L8.9,12.9a3.2,3.2,0,0,0,0-1.8L15.86,7a2.91,2.91,0,1,0-.86-2L8.05,9.12a3,3,0,1,0,0,5.76L15,19a2.93,2.93,0,1,0,3-2.92Z"/></svg>
+          </button>
+          <!-- Reload Button -->
+          <button class="control-icon-btn" id="reload-btn">
+            <svg viewBox="0 0 24 24" class="svg-icon"><path d="M17.65,6.35A7.95,7.95,0,0,0,12,4A8,8,0,1,0,20,12h-2A6,6,0,1,1,12,6a5.88,5.88,0,0,1,4.19,1.81L13,11h7V4Z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Match Schedule v2 Card -->
+      <div class="schedule-card card-panel">
+        <div class="panel-header">
+          <div class="title-with-badge">
+            <h2>Match Schedule</h2>
+            <span class="schedule-version-badge">V2</span>
+          </div>
+          <span class="schedule-hint">All times are in BD Time</span>
+        </div>
+
+        <!-- Schedule Pill Filters -->
+        <div class="schedule-filters-row">
+          <div class="filter-group">
+            <button class="schedule-pill active" data-match-filter="all">All</button>
+            <button class="schedule-pill" data-match-filter="live">Live</button>
+            <button class="schedule-pill" data-match-filter="today">Today</button>
+            <button class="schedule-pill" data-match-filter="upcoming">Upcoming</button>
+            <button class="schedule-pill" data-match-filter="finished">Finished</button>
+          </div>
+          
+          <div class="filter-group select-stages">
+            <button class="schedule-pill active" data-stage-filter="all">All Stage</button>
+            <button class="schedule-pill" data-stage-filter="group">Group Stage</button>
+            <button class="schedule-pill" data-stage-filter="ko">Knockout Stage</button>
+          </div>
+        </div>
+
+        <!-- Matches Cards List -->
+        <div class="matches-list" id="matches-schedule-list">
+          <!-- Filled dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMN 3: TOP CHANNELS & STATS (Right) -->
+    <section class="column-right">
+      
+      <!-- Top Channels Card -->
+      <div class="top-channels-card card-panel">
+        <div class="panel-header">
+          <h2>TOP CHANNELS</h2>
+        </div>
+        
+        <div class="top-channels-list" id="top-channels-list">
+          <!-- Filled dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- Platform Stats Card -->
+      <div class="platform-stats-card card-panel">
+        <div class="panel-header">
+          <h2>PLATFORM STATS</h2>
+        </div>
+        
+        <div class="stats-counter-list">
+          <div class="stat-counter-row">
+            <span class="stat-counter-label">Live viewers</span>
+            <span class="stat-counter-val highlight-cyan" id="stat-live-viewers">19,931</span>
+          </div>
+          <div class="stat-counter-row">
+            <span class="stat-counter-label">All views</span>
+            <span class="stat-counter-val" id="stat-total-views">24.5k</span>
+          </div>
+          <div class="stat-counter-row">
+            <span class="stat-counter-label">Active channels</span>
+            <span class="stat-counter-val" id="stat-active-channels">8</span>
+          </div>
+          <div class="stat-counter-row">
+            <span class="stat-counter-label">Total channels</span>
+            <span class="stat-counter-val" id="stat-total-channels">8</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulated Live Chat Panel -->
+      <div class="sidebar-chat-card card-panel">
+        <div class="panel-header">
+          <h2>LIVE CHAT</h2>
+        </div>
+        <div class="chat-messages-container" id="dashboard-chat-feed">
+          <!-- Feed messages -->
+        </div>
+        <form class="chat-send-row" id="dashboard-chat-form">
+          <input type="text" id="dashboard-chat-input" placeholder="Post a comment..." maxlength="150" required autocomplete="off">
+          <button type="submit" class="chat-submit-btn">Send</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="dashboard-footer">
+    <p>&copy; 2026 FIFA Live Hub. Real-time streaming metrics and channel distribution. All rights reserved.</p>
+  </footer>
+
+  <!-- Javascript -->
+  <script src="app.js"></script>
+</body>
+</html>
