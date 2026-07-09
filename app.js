@@ -42,7 +42,7 @@ const state = {
   channels: [
     { id: 1, name: "CAZÉ TV", type: "hls", url: "https://dfr80qz435crc.cloudfront.net/MNOP/Amagi/Caze/Caze_TV_BR/1080p-vtt/index.m3u8", logo: "https://assets.football-logos.cc/logos/tournaments/1500x1500/fifa-world-cup-2026--white.10e0b37b.png", tvgId: "CAZÉ_TV", group: "FIFA", viewers: 352, totalViews: "84.2k", isLive: true },
     { id: 2, name: "SOMOY_TV", type: "hls", url: "https://live.thebosstv.com:30443/dwlive/Somoy-TV/chunks.m3u8", logo: "https://assets.football-logos.cc/logos/tournaments/1500x1500/fifa-world-cup-2026--white.10e0b37b.png", tvgId: "SOMOY_TV", group: "FIFA", viewers: 294, totalViews: "72.1k", isLive: true },
-    { id: 3, name: "TOFFEE_FIFA", type: "hls", url: "/api/proxy?url=https%3A%2F%2Ftoffee-fifa.sm-monirul.top%2Fsm%2Ftoffee1.m3u8", logo: "https://assets.football-logos.cc/logos/tournaments/1500x1500/fifa-world-cup-2026--white.10e0b37b.png", tvgId: "TOFFEE_FIFA", group: "FIFA", viewers: 412, totalViews: "96.5k", isLive: true }
+    { id: 3, name: "TOFFEE_FIFA", type: "hls", url: "https://prod-cdn01-live.toffeelive.com/live/FIFA-2026/sst/0/master_1500.m3u8?hdntl=Expires=1783709184~_GO=Generated~URLPrefix=aHR0cHM6Ly9wcm9kLWNkbjAxLWxpdmUudG9mZmVlbGl2ZS5jb20~Data=eyJzdWJzY3JpYmVyX2lkIjoiZDFjMTViMzYtOWQ3Ny00ZTlhLWExOTMtNDY0YjJkM2QyY2NmIn0~Signature=AWIR_5HUac_dIsEOa0nNZkjk2KqwMJsCyw8P1PUugx8NV2V1gPGYBum9dzRX9DHGC_sODtz_yN0JLL_9V-CRJWodiCAO", logo: "https://assets.football-logos.cc/logos/tournaments/1500x1500/fifa-world-cup-2026--white.10e0b37b.png", tvgId: "TOFFEE_FIFA", group: "FIFA", viewers: 412, totalViews: "96.5k", isLive: true }
   ],
 
   // Match Fixtures - Default fallbacks
